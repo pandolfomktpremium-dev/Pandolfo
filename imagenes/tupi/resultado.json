@@ -573,9 +573,16 @@
   },
   {
     "sku": "40343",
-    "status": "failed",
-    "error": "403 Client Error: Forbidden for url: https://limexbg.com/media/catalog/product/cache/2/thumbnail/600x600/9df78eab33525d08d6e5fb8d27136e95/3/5/3548712_id41895.jpg",
-    "source": "https://limexbg.com/media/catalog/product/cache/2/thumbnail/600x600/9df78eab33525d08d6e5fb8d27136e95/3/5/3548712_id41895.jpg"
+    "status": "ok",
+    "source": "https://www.virone.pl/6505-thickbox_default/lustro-prostokatne-pionowe-led-60x80-cm-z-wbudowanym-wlacznikiem-z-marginesem-4000k.jpg",
+    "origin_size": [
+      1500,
+      1500
+    ],
+    "output_size": [
+      1000,
+      1000
+    ]
   },
   {
     "sku": "40344",
@@ -605,9 +612,16 @@
   },
   {
     "sku": "41357",
-    "status": "failed",
-    "error": "HTTPSConnectionPool(host='img2.enaa.com', port=443): Read timed out. (read timeout=22)",
-    "source": "https://img2.enaa.com/apiImg/image/oddelki/biroOprema/assets/product_images/najvecje/stretch_folija_za_ovijanje_3_kg_BRK8326.PNG?height=900&width=900"
+    "status": "ok",
+    "source": "https://cdn.awsli.com.br/600x1000/1027/1027618/produto/55795406/filme-stretch-50-cm-240-m-transparente-3654-wnms4vgjmd.png",
+    "origin_size": [
+      600,
+      600
+    ],
+    "output_size": [
+      1000,
+      1000
+    ]
   },
   {
     "sku": "41358",
