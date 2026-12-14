@@ -1,0 +1,1 @@
+Intentar recuperación de las fotos restantes mediante proxy, generar JPG 1000x1000 370 DPI
