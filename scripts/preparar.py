@@ -1,22 +1,32 @@
-import io, os, requests
-from PIL import Image
-sources={
-"38329":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/38329_v1_a516c.png",
-"38330":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/38330_v1_e0eab.png",
-"38663":"https://uptrend.pl/wp-content/uploads/2022/11/TR414.png",
-"38656":"https://uptrend.pl/wp-content/uploads/2022/11/Cleo-1.png",
-"38660":"https://uptrend.pl/wp-content/uploads/2022/11/Fiesta-1.png",
-"38662":"https://uptrend.pl/wp-content/uploads/2022/11/Umywalki-nablatowe-30.png"
-}
+import io, os, json, requests
+from PIL import Image, ImageOps
+from concurrent.futures import ThreadPoolExecutor
+sources={"36941":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/36941_-_espejo_1_85aac.png","36942":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/36942_-_espejo_08f8c.png","36943":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/36943_espejo_1_2ffc0.png","36944":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/36944_-_espejo_73639.png","36945":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/36945_-_espejo_1_4a9f4.png","36946":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/36946_-_espejo_85e2c.png","36947":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/36947_-_espejo_152e4.png","36948":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/36948_-_espejo_d40e7.png","36949":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/36949_-_espejo_883c2.png","38329":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/38329_v1_a516c.png","38330":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/38330_v1_e0eab.png","38332":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/RELAXIO_43883.jpg","38335":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/ONDINA_9654a.jpg","38336":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/VICTORINA__d2db6.jpg","38339":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/NIRVANA_a4003.png","38349":"https://images.tcdn.com.br/img/img_prod/1075782/monocomando_de_piso_para_banheira_com_ducha_manual_2_20251114135314_6c752317a8c6.jpg","38350":"https://images.tcdn.com.br/img/img_prod/1075782/monocomando_de_piso_amazon_com_ducha_manual_chrome_735_4_32ca9a28c35a7b80ea6e8e64f84753f9.jpg","38352":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/3_en_1_0b573.png","38656":"https://uptrend.pl/wp-content/uploads/2022/11/Cleo-1.png","38658":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/3-_PAVIA_38658_384f9.png","38659":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/4-_ARONA_38659_09633.png","38660":"https://uptrend.pl/wp-content/uploads/2022/11/Fiesta-1.png","38662":"https://uptrend.pl/wp-content/uploads/2022/11/Umywalki-nablatowe-30.png","38663":"https://uptrend.pl/wp-content/uploads/2022/11/TR414.png","38664":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/9-_AMELIA_38664_57a38.png","38669":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/14-_MILANO_TOUCH_38669_b59a7.png","38670":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/15-_CARRARA_38670_faf6f.png","38671":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/16-_FAENZA_38671_77b4d.png","38673":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/18-_IBIZA_38673_11680.png","38674":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/19-_CATANIA_38674_81804.png","38675":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/20-_SICILIA_38675_fdb62.png","38676":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/21-_NAPOLI_38676_1d3cc.png","38677":"https://uptrend.pl/wp-content/uploads/2025/09/TR41420.png","38678":"https://uptrend.pl/wp-content/uploads/2022/11/TR41386.png","38679":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/24-_RAVENNA_GRIS_38679_53a85.png","38680":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/25-_FLORENCIA_38680_8e9e1.png","38681":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/26-_ROMA_SET_38681_ac86c.png","38704":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/cod_38704_-_SD65605_1_8a83a.png","38707":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/cod_38707_-_SD90925_f11db.png","38709":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/cod_38709_-_SD92613_1d2dc.png","38710":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/cod_38710_-_SD92613A_9aab0.png","38711":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/cod_38711_-_SD92615_6ac94.png","38714":"https://pandolfo.com.py/img/x-0/y-0/w-256/h-144/ww-255/wh-144/q-100/f-webp/fitp-centre/u/69802/64422/cod_38714_-_SD9B031_31e30.png","40342":"https://cdn.manomano.com/images/images_products/33105782/L/125651848_1.jpg","40343":"https://limexbg.com/media/catalog/product/cache/2/thumbnail/600x600/9df78eab33525d08d6e5fb8d27136e95/3/5/3548712_id41895.jpg","40344":"https://cdn.manomano.com/images/images_products/34337523/P/146944292_1.jpg","40345":"https://cooperandco.com.au/cdn/shop/files/HD-MR-DPM160-CL.jpg?v=1715324122&width=2000","41357":"https://img2.enaa.com/apiImg/image/oddelki/biroOprema/assets/product_images/najvecje/stretch_folija_za_ovijanje_3_kg_BRK8326.PNG?height=900&width=900","41358":"https://images.tcdn.com.br/img/img_prod/1023690/fita_adesiva_48x100_transparente_4423_1_36ca6105baceae047dc9a6783c7f6e0b.jpg","41498":"https://asset.source.thenbs.com/api/thumbnail/1dcfc7de-84d3-4b11-a892-e1c686a7340d/webp/thumb-md"}
 os.makedirs("imagenes/tupi",exist_ok=True)
-for sku,url in sources.items():
- try:
-  r=requests.get(url,headers={"User-Agent":"Mozilla/5.0","Referer":"https://pandolfo.com.py/"},timeout=18)
-  r.raise_for_status()
-  img=Image.open(io.BytesIO(r.content)).convert("RGB")
-  img.thumbnail((940,940),Image.Resampling.LANCZOS)
-  bg=Image.new("RGB",(1000,1000),"white")
-  bg.paste(img,((1000-img.width)//2,(1000-img.height)//2))
-  bg.save(f"imagenes/tupi/{sku}.jpg",format="JPEG",quality=93,dpi=(370,370))
-  print(sku,"OK",len(r.content))
- except Exception as e: print(sku,"FAIL",e)
+def process(item):
+ sku,url=item
+ s=requests.Session()
+ s.headers.update({"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/121 Safari/537.36","Accept":"image/avif,image/webp,image/png,image/jpeg,image/*;q=0.8,*/*;q=0.5"})
+ candidates=[url]
+ if "pandolfo.com.py/img/" in url:
+  candidates=[url.replace("/w-256/h-144/ww-255/wh-144/q-100/f-webp/","/w-1200/h-1200/ww-1200/wh-1200/q-100/f-png/"),url.replace("/w-256/h-144/ww-255/wh-144/q-100/f-webp/","/w-1000/h-1000/ww-1000/wh-1000/q-100/f-jpg/"),url]
+ err=""
+ for candidate in candidates:
+  try:
+   r=s.get(candidate,timeout=22)
+   r.raise_for_status()
+   img=Image.open(io.BytesIO(r.content))
+   img.load()
+   if img.width<80 or img.height<80: raise Exception("imagen muy pequeña")
+   im=ImageOps.exif_transpose(img).convert("RGB")
+   im.thumbnail((940,940),Image.Resampling.LANCZOS)
+   bg=Image.new("RGB",(1000,1000),"white")
+   bg.paste(im,((1000-im.width)//2,(1000-im.height)//2))
+   bg.save(f"imagenes/tupi/{sku}.jpg",format="JPEG",quality=94,dpi=(370,370),optimize=True)
+   return {"sku":sku,"status":"ok","source":candidate,"origin_size":[img.width,img.height],"output_size":[1000,1000]}
+  except Exception as e: err=str(e)
+ return {"sku":sku,"status":"failed","error":err,"source":url}
+with ThreadPoolExecutor(max_workers=8) as ex: results=list(ex.map(process,sources.items()))
+with open("imagenes/tupi/resultado.json","w") as f:json.dump(results,f,indent=2)
+print("TOTAL",len(results),"SUCCESS",sum(r["status"]=="ok" for r in results))
+for r in results:print(r["sku"],r["status"],r.get("origin_size"),r.get("error","")[:85])
