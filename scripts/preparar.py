@@ -6,10 +6,10 @@ os.makedirs("imagenes/tupi",exist_ok=True)
 def process(item):
  sku,url=item
  s=requests.Session()
- s.headers.update({"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/121 Safari/537.36","Accept":"image/avif,image/webp,image/png,image/jpeg,image/*;q=0.8,*/*;q=0.5"})
+ s.headers.update({"User-Agent":"Googlebot","Accept":"image/avif,image/webp,image/png,image/jpeg,image/*;q=0.8,*/*;q=0.5"})
  candidates=[url]
  if "pandolfo.com.py/img/" in url:
-  candidates=[url.replace("/w-256/h-144/ww-255/wh-144/q-100/f-webp/","/w-1200/h-1200/ww-1200/wh-1200/q-100/f-png/"),url.replace("/w-256/h-144/ww-255/wh-144/q-100/f-webp/","/w-1000/h-1000/ww-1000/wh-1000/q-100/f-jpg/"),url]
+  candidates=[url]
  err=""
  for candidate in candidates:
   try:
