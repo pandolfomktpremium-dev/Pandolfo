@@ -361,7 +361,7 @@
   {
     "sku": "41357",
     "status": "failed",
-    "error": "HTTPSConnectionPool(host='img2.enaa.com', port=443): Max retries exceeded with url: /apiImg/image/oddelki/biroOprema/assets/product_images/najvecje/stretch_folija_za_ovijanje_3_kg_BRK8326.PNG?height=900&width=900 (Caused by ConnectTimeoutError(<HTTPSConnection(host='img2.enaa.com', port=443) at 0x75ab477b4a50>, 'Connection to img2.enaa.com timed out. (connect timeout=22)'))",
+    "error": "HTTPSConnectionPool(host='img2.enaa.com', port=443): Read timed out. (read timeout=22)",
     "source": "https://img2.enaa.com/apiImg/image/oddelki/biroOprema/assets/product_images/najvecje/stretch_folija_za_ovijanje_3_kg_BRK8326.PNG?height=900&width=900"
   },
   {
